@@ -1,3 +1,10 @@
+const getROCK = document.querySelector('#rock');
+const getPAPER = document.querySelector('#paper');
+const getSCISSORS = document.querySelector('#scissors');
+const showHumanScore = document.querySelector('#humanScore');
+const showComputerScore = document.querySelector('#computerScore');
+const showGameStatus = document.querySelector('#showGameStatus');
+
 function getComputerChoice() 
 {
     let temp = Math.floor(Math.random() * 3);
@@ -9,31 +16,24 @@ function getComputerChoice()
         return 'SCISSORS';
 }
 
-function getHumanChoice()
-{
-    return prompt('请输入石头，剪刀或布', 'Rock');
-}
-
 let humanScore = 0 , computerScore = 0;
 
 function playRound(tempC , tempH)
-{
-    tempH = tempH.toUpperCase();
-    
+{    
     if (tempH == tempC)
     {
-        console.log(`平局！双方都是${tempH}`)
+        showGameStatus.textContent = `平局！双方都是${tempH}`;
         return;
     }
     else if (tempH == 'ROCK')
         switch (tempC)
         {
             case "PAPER":
-                console.log(`你输了${tempH}被${tempC}打败`);
+                showGameStatus.textContent = `你输了!${tempH}被${tempC}打败`;
                 computerScore++;
                 break;
             case "SCISSORS":
-                console.log(`你赢了${tempH}打败了${tempC}`);
+                showGameStatus.textContent = `你赢了!${tempH}打败了${tempC}`;
                 humanScore++;
                 break;
         }
@@ -41,11 +41,11 @@ function playRound(tempC , tempH)
         switch (tempC)
         {
             case "SCISSORS":
-                console.log(`你输了${tempH}被${tempC}打败`);
+                showGameStatus.textContent = `你输了!${tempH}被${tempC}打败`;
                 computerScore++;
                 break;
             case "ROCK":
-                console.log(`你赢了${tempH}打败了${tempC}`);
+                showGameStatus.textContent = `你赢了!${tempH}打败了${tempC}`;
                 humanScore++;
                 break;
         }
@@ -53,24 +53,53 @@ function playRound(tempC , tempH)
         switch (tempC)
         {
             case "ROCK":
-                console.log(`你输了${tempH}被${tempC}打败`);
+                showGameStatus.textContent = `你输了!${tempH}被${tempC}打败`;
                 computerScore++;
                 break;
             case "PAPER":
-                console.log(`你赢了${tempH}打败了${tempC}`);
+                showGameStatus.textContent = `你赢了!${tempH}打败了${tempC}`;
                 humanScore++;
                 break;
         }
 }
 
-function playGame(times)
+function checkGameEnd ()
 {
-    for(i=0;i<times;i++)
-    {
-        playRound(getComputerChoice() , getHumanChoice())
-        console.log(`人类(${humanScore})  电脑(${computerScore})`)
+    if (computerScore == 5){
+        showGameStatus.textContent = `电脑赢了游戏`;
+        computerScore = 0;
+        humanScore = 0;
+        showHumanScore.textContent = `你的分数(${humanScore})`;
+        showComputerScore.textContent = `电脑分数(${computerScore})`;
     }
 
+    else if (humanScore == 5){
+        showGameStatus.textContent = `你赢了游戏`;
+        computerScore = 0;
+        humanScore = 0;
+        showHumanScore.textContent = `你的分数(${humanScore})`;
+        showComputerScore.textContent = `电脑分数(${computerScore})`;
+    }
 }
 
-playGame(5);
+getROCK.addEventListener('click', () => {
+    playRound(getComputerChoice() , 'ROCK');
+    showHumanScore.textContent = `你的分数(${humanScore})`;
+    showComputerScore.textContent = `电脑分数(${computerScore})`;
+    checkGameEnd();
+})
+
+getPAPER.addEventListener('click', () => {
+    playRound(getComputerChoice() , 'PAPER');
+    showHumanScore.textContent = `你的分数(${humanScore})`;
+    showComputerScore.textContent = `电脑分数(${computerScore})`;
+    checkGameEnd();
+})
+
+getSCISSORS.addEventListener('click', () => {
+    playRound(getComputerChoice() , 'SCISSORS');
+    showHumanScore.textContent = `你的分数(${humanScore})`;
+    showComputerScore.textContent = `电脑分数(${computerScore})`;
+    checkGameEnd();
+})
+

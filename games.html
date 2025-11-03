@@ -4,9 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
+    <link href="./styles.css" rel="stylesheet">
 </head>
 <body>
-    <h1>hello</h1>
+    <h1>来玩石头剪刀布吧!</h1>
+    <p>谁先到5分谁就赢!</p>
+    <div>
+        <button id="rock" type="button">石头</button>
+        <button id="scissors" type="button">剪刀</button>
+        <button id="paper" type="button">布</button>
+    </div>
+    <div id="showScore">
+        <div>
+            <p id="humanScore">你的分数(0)</p>
+        </div>
+        <div>
+            <p id="computerScore">电脑分数(0)</p>
+        </div>
+    </div>
+    <div>
+        <h2 id="showGameStatus">请点击上面的按钮</h2>
+    </div>
 </body>
 </html>

@@ -1,0 +1,22 @@
+body{
+    display: flex;
+    justify-self: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#showScore{
+    display: inline-flex;
+    gap: 1em;
+}
+
+button{
+    width: 10em;
+    height: 7em;
+    margin: 2em;
+    font-size: larger;
+}
+
+button:hover{
+    background-color: chartreuse;
+}
